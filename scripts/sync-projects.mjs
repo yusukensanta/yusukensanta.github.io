@@ -1,5 +1,5 @@
 import { Octokit } from '@octokit/rest';
-import yaml from 'js-yaml';
+import { parsePortfolioConfig } from './portfolio-config.mjs';
 import { mkdir, writeFile } from 'fs/promises';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -143,7 +143,7 @@ async function fetchPortfolioConfig(octokit, owner, repo) {
     });
     if (data.encoding !== 'base64') return null;
     const content = Buffer.from(data.content, 'base64').toString('utf-8');
-    return yaml.load(content) ?? {};
+    return parsePortfolioConfig(content);
   } catch (err) {
     if (err.status === 404) return null;
     throw err;

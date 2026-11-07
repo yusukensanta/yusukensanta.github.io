@@ -12,15 +12,16 @@
     "sync": "node scripts/sync-projects.mjs"
   },
   "dependencies": {
-    "astro": "^6.0.0",
-    "marked": "^18.0.0",
-    "zod": "^4.4.3"
+    "astro": "^7.4.7",
+    "marked": "^18.1.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.9",
+    "@astrojs/check": "^0.9.12",
+    "@emnapi/runtime": "^1.11.3",
     "@octokit/rest": "^22.0.1",
-    "js-yaml": "^4.1.1",
+    "js-yaml": "^5.5.0",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.7"
+    "vitest": "^5.1.0"
   }
 }
